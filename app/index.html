@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget Finder — Real Black Friday Deals, Checked 28 Nov 2026</title>
+<meta name="description" content="Pick a budget. See the best verified Black Friday deals you can actually buy — every price checked 28 Nov 2026, with a verdict on whether it is really a deal.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><span class="brand-mark">$</span><span>Budget&nbsp;Finder</span></div>
+    <div class="topbar-note">Black Friday 2026 &middot; 32 deals &middot; all prices checked <strong>28 Nov 2026, 06:30 UTC</strong></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-label="Pick your budget">
+    <p class="kicker">Real deals. Real prices. No list to scroll through.</p>
+    <h1>How much do you want to spend?</h1>
+    <p class="hero-sub">Pick a budget and we rank every verified Black Friday deal by <strong>savings per dollar</strong> — the most saving for each dollar you spend. Add deals to your basket and watch the totals add up.</p>
+    <div class="budget-row" id="budgetRow" role="group" aria-label="Budget"></div>
+    <div class="totals" id="totals" aria-live="polite"></div>
+    <p class="hero-fine">Every deal below was found and price-checked by us on 28 Nov 2026 against the store or deals source named on the card. Links go straight to the store.</p>
+  </section>
+
+  <section class="bundles" aria-label="Ready-made setups">
+    <h2>Build a setup under $X</h2>
+    <p class="section-sub">Three ready-made bundles, assembled only from the verified deals on this page. Totals are computed live from the deal data.</p>
+    <div class="bundle-grid" id="bundleGrid"></div>
+  </section>
+
+  <section class="finder" aria-label="Deal finder">
+    <h2>All deals in your budget</h2>
+    <div class="controls">
+      <label class="search"><span class="sr">Search deals</span><input id="q" type="search" placeholder="Search a product, e.g. AirPods…" autocomplete="off"></label>
+      <label>Category <select id="cat"><option value="">All categories</option></select></label>
+      <label>Store <select id="store"><option value="">All stores</option></select></label>
+      <label>Min discount <select id="minDisc">
+        <option value="0">Any discount</option><option value="25">25% off or more</option>
+        <option value="40">40% off or more</option><option value="50">50% off or more</option>
+      </select></label>
+      <label>Sort by <select id="sort">
+        <option value="value">Best value (savings per $)</option>
+        <option value="save">Biggest saving ($)</option>
+        <option value="disc">Biggest discount (%)</option>
+        <option value="priceAsc">Price: low to high</option>
+        <option value="priceDesc">Price: high to low</option>
+      </select></label>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="deal-grid" id="dealGrid"></div>
+    <p class="empty" id="empty" hidden>No deals match. Loosen a filter or raise your budget.</p>
+  </section>
+
+  <section class="how" aria-label="How we check a deal">
+    <h2>How we decide a deal is real</h2>
+    <ol class="verdict-legend">
+      <li><span class="tag new-low">NEW LOW</span> Lowest price the sources have ever tracked for this product.</li>
+      <li><span class="tag strong">STRONG DEAL</span> A deep cut, well below the usual price, at a store we checked.</li>
+      <li><span class="tag routine">ROUTINE</span> A real discount, but small — or on a product that is often discounted.</li>
+      <li><span class="tag inflated">INFLATED</span> The “usual” price looks padded, so the discount is not what it seems. None on this page right now.</li>
+    </ol>
+    <p class="how-note">Each card shows the product, store, store link, sale price, usual price, the time we checked it, the source we read it from, and one line of evidence for the verdict. If a price cannot be verified, the deal does not go on this page.</p>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>Budget Finder — a Black Friday 2026 deal finder. 32 deals, 8 categories, 5 stores. Prices checked 28 Nov 2026, 06:30 UTC; prices can change and items can sell out. This page loads nothing from the network and works offline.</p>
+</footer>
+</body>
+</html>

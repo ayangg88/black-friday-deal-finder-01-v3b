@@ -1,0 +1,137 @@
+:root{
+  --ink:#14161c; --muted:#5b6170; --line:#e3e6ec; --bg:#f6f7f9; --card:#ffffff;
+  --dark:#10131a; --dark2:#171b26; --accent:#ffb020; --accent-ink:#1a1200;
+  --green:#0b7a3e; --green-bg:#e3f5ea; --blue:#0b5fff; --blue-bg:#e4edff;
+  --amber:#8a5a00; --amber-bg:#fff3d6; --red:#a11b1b; --red-bg:#fdecec;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- header ---- */
+.topbar{background:var(--dark);color:#fff}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.brand-mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;
+  background:var(--accent);color:var(--accent-ink);font-size:20px;font-weight:900}
+.topbar-note{color:#b9bec9;font-size:13.5px}
+.topbar-note strong{color:#fff}
+
+/* ---- hero / budget picker ---- */
+.hero{background:linear-gradient(160deg,#10131a 0%,#1b2132 70%,#232a40 100%);color:#fff;
+  border-radius:0 0 28px 28px;padding:44px 28px 36px;margin:0 -20px 34px;text-align:center}
+.kicker{margin:0 0 10px;color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px}
+.hero h1{margin:0 0 12px;font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.03em}
+.hero-sub{max-width:640px;margin:0 auto 26px;color:#c6cbd8;font-size:17px}
+.hero-sub strong{color:#fff}
+.budget-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.budget-btn{border:2px solid #3a4257;background:var(--dark2);color:#fff;border-radius:14px;
+  padding:14px 22px;font-size:19px;font-weight:800;cursor:pointer;min-width:118px;
+  transition:border-color .15s,background .15s,transform .1s}
+.budget-btn small{display:block;font-size:12px;font-weight:600;color:#9aa1b2;margin-top:2px}
+.budget-btn:hover{border-color:var(--accent)}
+.budget-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.budget-btn[aria-pressed="true"] small{color:#5c4300}
+.budget-btn:active{transform:scale(.97)}
+.totals{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.total-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;padding:14px 22px;min-width:170px}
+.total-box .lbl{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#9aa1b2;font-weight:700}
+.total-box .val{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.total-box .val.save{color:#7ee2a8}
+.total-box .sub{font-size:12.5px;color:#9aa1b2}
+.hero-fine{max-width:640px;margin:22px auto 0;color:#8b93a5;font-size:13px}
+
+/* ---- sections ---- */
+h2{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+.section-sub{color:var(--muted);margin:0 0 20px;max-width:720px}
+.bundles{margin-bottom:40px}
+.bundle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bundle{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+  display:flex;flex-direction:column}
+.bundle h3{margin:0 0 4px;font-size:19px;letter-spacing:-.01em}
+.bundle .tagline{color:var(--muted);font-size:14px;margin:0 0 14px}
+.bundle ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;font-size:14px}
+.bundle li{display:flex;justify-content:space-between;gap:10px}
+.bundle li .bp{font-weight:700;white-space:nowrap}
+.bundle li .bw{color:var(--muted);text-decoration:line-through;font-size:12.5px;margin-left:6px}
+.bundle .b-total{margin-top:auto;border-top:1px dashed var(--line);padding-top:14px;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.bundle .b-total .spend{font-size:24px;font-weight:900;letter-spacing:-.02em}
+.bundle .b-total .save{color:var(--green);font-weight:800;font-size:15px;text-align:right}
+.bundle .b-total .cap{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.bundle .b-note{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+/* ---- finder controls ---- */
+.finder{margin-bottom:40px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:18px 0 8px}
+.controls label{font-size:12.5px;font-weight:700;color:var(--muted);display:grid;gap:4px}
+.controls select,.controls input{font:inherit;font-weight:500;color:var(--ink);background:#fff;
+  border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:150px}
+.controls .search{flex:1;min-width:220px}
+.controls .search input{width:100%}
+.count{color:var(--muted);font-size:14px;margin:6px 0 16px}
+.count strong{color:var(--ink)}
+
+/* ---- deal cards ---- */
+.deal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.deal{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+  display:flex;flex-direction:column;position:relative}
+.deal .row1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.deal h3{margin:0;font-size:17.5px;line-height:1.3;letter-spacing:-.01em}
+.deal .meta{color:var(--muted);font-size:13px;margin:6px 0 12px}
+.deal .meta b{color:var(--ink)}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;border-radius:999px;
+  padding:4px 9px;white-space:nowrap}
+.tag.new-low{background:var(--green-bg);color:var(--green)}
+.tag.strong{background:var(--blue-bg);color:var(--blue)}
+.tag.routine{background:var(--amber-bg);color:var(--amber)}
+.tag.inflated{background:var(--red-bg);color:var(--red)}
+.price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.price-now{font-size:30px;font-weight:900;letter-spacing:-.03em}
+.price-was{color:var(--muted);text-decoration:line-through;font-size:16px}
+.price-off{background:#ffe9a8;color:#5c4300;font-weight:800;border-radius:8px;padding:3px 8px;font-size:13px}
+.price-save{color:var(--green);font-weight:800;font-size:14px}
+.evidence{font-size:13.5px;color:#3d4350;background:#f2f4f7;border-radius:10px;padding:10px 12px;margin:10px 0}
+.evidence b{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.checked{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+.checked b{color:#3d4350}
+.deal .actions{margin-top:auto;display:flex;gap:10px;align-items:center}
+.btn-store{display:inline-block;background:var(--dark);color:#fff;text-decoration:none;font-weight:700;
+  border-radius:10px;padding:10px 16px;font-size:14.5px}
+.btn-store:hover{background:#2a3042}
+.btn-add{margin-left:auto;background:#fff;border:2px solid var(--dark);color:var(--dark);border-radius:10px;
+  padding:8px 14px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.btn-add[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.empty{color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center}
+
+/* ---- how / verdict legend ---- */
+.how{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-bottom:40px}
+.verdict-legend{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px}
+.verdict-legend li{display:flex;gap:12px;align-items:baseline;font-size:15px}
+.verdict-legend .tag{flex:none}
+.how-note{color:var(--muted);font-size:14px;margin:0}
+
+/* ---- footer ---- */
+.foot{padding:0 20px 40px;color:var(--muted);font-size:13px}
+
+@media (max-width:900px){
+  .bundle-grid{grid-template-columns:1fr}
+  .deal-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .hero{padding:34px 18px 28px;border-radius:0 0 20px 20px}
+  .budget-btn{min-width:44%;padding:12px 10px;font-size:17px}
+  .total-box{min-width:44%;padding:12px 14px}
+  .total-box .val{font-size:24px}
+  .controls label{flex:1 1 46%}
+  .controls select,.controls input{min-width:0;width:100%}
+  .controls .search{flex-basis:100%}
+  .deal{padding:16px}
+  .price-now{font-size:26px}
+  .topbar-note{display:none}
+}
